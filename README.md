@@ -17,3 +17,9 @@ Measured across 5 test scenarios (including high amounts, expired policies, and 
 1. Install dependencies:
    ```bash
    npm install
+   
+## Human-in-the-Loop Review Flow
+1. `POST /claims/triage` evaluates a claim and marks high/edge cases as `ESCALATE_HUMAN`.
+2. In the React dashboard (`web/`), the reviewer enters a note and approves or rejects the claim.
+3. `PATCH /claims/:id/review` updates the record to `APPROVED_BY_HUMAN` or `REJECTED_BY_HUMAN` with `reviewerNote` and `reviewedAt` (returns `409` if the claim is not in `ESCALATE_HUMAN`).
+   
