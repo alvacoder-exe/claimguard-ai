@@ -30,3 +30,18 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Human-in-the-Loop & Architecture
+
+- **LLM extraction (`gemini-3.5-flash-lite` + Zod):** extracts `policyId`, `amount`, and summary from unstructured claim text.
+- **Deterministic policy engine:** validates status (`ACTIVE` vs. `EXPIRED`, e.g. `POL-102` returns `REJECTED`) and thresholds (`AUTO_APPROVED` vs. `ESCALATE_HUMAN`).
+- **Manual review (`PATCH /claims/:id/review`):** resolves `ESCALATE_HUMAN` claims into `APPROVED_BY_HUMAN` or `REJECTED_BY_HUMAN` with reviewer notes and timestamp.
+
+### Local run
+1. Backend (`http://localhost:3001`): `npm run dev`
+2. Frontend (`http://localhost:5173`): `cd web && npm run dev`
+
+### Benchmark snapshot
+- **Accuracy:** 5/5 (100%)
+- **Avg. latency:** ~743 ms
+- **Est. cost:** ~$0.000183 / run

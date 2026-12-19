@@ -6,14 +6,23 @@ export interface Policy {
   category: "home" | "auto" | "health";
 }
 
+export type ClaimDecision =
+  | "AUTO_APPROVED"
+  | "ESCALATE_HUMAN"
+  | "REJECTED"
+  | "APPROVED_BY_HUMAN"
+  | "REJECTED_BY_HUMAN";
+
 export interface ClaimRecord {
   id: string;
   policyId: string;
   amount: number;
   description: string;
-  decision: "AUTO_APPROVED" | "REJECTED" | "ESCALATE_HUMAN";
+  decision: ClaimDecision;
   reason: string;
   createdAt: string;
+  reviewedAt?: string;
+  reviewerNote?: string;
   tokensUsed?: number;
   estimatedCostUsd?: number;
 }

@@ -45,7 +45,7 @@ app.post("/claims/triage", async (req, res) => {
       amount: result.extracted?.amount ?? 0,
       description: text,
       decision: result.decision,
-      reason: result.reason,
+      reason: result.reason ?? "Processed by ClaimGuard AI",
       createdAt: new Date().toISOString(),
       tokensUsed: result.metrics.totalTokens,
       estimatedCostUsd: result.metrics.estimatedCostUsd,
@@ -90,6 +90,8 @@ app.patch("/claims/:id/review", (req, res) => {
   claim.decision = parsed.data.decision;
   claim.reason = `Human review: ${parsed.data.reviewerNote}`;
   claim.reviewedAt = new Date().toISOString();
+  claim.reviewerNote = parsed.data.reviewerNote;
+
 
   return res.json({
     message: "Claim review recorded.",
